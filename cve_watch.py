@@ -80,6 +80,7 @@ WEB_PRODUCTS = [
     "micronaut",
     # PHP (specific named products only — bare "php" matches every obscure app)
     "php-fpm", "php fpm",           # PHP engine itself
+    "mysqlnd", "mod_php", "apache2handler", "escapeshellcmd", "escapeshellarg",  # named PHP engine parts
     "phpmailer",
     "phpmyadmin",
     "laravel", "symfony", "codeigniter", "yii", "cakephp",
@@ -130,6 +131,8 @@ WEB_PRODUCTS = [
     "netdata",
     # Auth / secrets
     "keycloak",
+    "openam", "forgerock", "wren:am", "pingam", "ping am",
+    "python3-saml",
     "hashicorp vault",
     "consul",
     # Object storage / cloud-native
@@ -148,6 +151,8 @@ WEB_PRODUCTS = [
     "directus",
     "ghost",
     "bookstack",
+    # AI / LLM infra
+    "litellm",
     # Enterprise SaaS
     "zoho",
     "servicenow",
@@ -212,6 +217,9 @@ WEB_VULN_TYPES = [
     "privilege escalation",
     "open redirect",
     "arbitrary code",
+    "use-after-free",
+    "impersonat",
+    "signature wrapping",
 ]
 
 # Stricter for network tier — must be unauthenticated RCE/bypass level
