@@ -153,6 +153,8 @@ WEB_PRODUCTS = [
     "bookstack",
     # AI / LLM infra
     "litellm",
+    "langflow",
+    "convex",
     # Enterprise SaaS
     "zoho",
     "servicenow",
@@ -170,6 +172,8 @@ WEB_PRODUCTS = [
     "mattermost",
     "rocketchat",
     "solarwinds orion",
+    "filemaker", "claris",
+    "vert.x", "vertx",
 ]
 
 # ── Network-tier products ─────────────────────────────────────────────────────
