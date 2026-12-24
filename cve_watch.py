@@ -174,6 +174,10 @@ WEB_PRODUCTS = [
     "solarwinds orion",
     "filemaker", "claris",
     "vert.x", "vertx",
+    "movable type", "movabletype",
+    "nu html checker", "vnu",
+    "yootheme",
+    "apache traffic server", "trafficserver",
 ]
 
 # ── Network-tier products ─────────────────────────────────────────────────────
@@ -224,6 +228,7 @@ WEB_VULN_TYPES = [
     "use-after-free",
     "impersonat",
     "signature wrapping",
+    "smuggling", "request smuggling",
 ]
 
 # Stricter for network tier — must be unauthenticated RCE/bypass level
