@@ -131,7 +131,7 @@ WEB_PRODUCTS = [
     "netdata",
     # Auth / secrets
     "keycloak",
-    "openam", "forgerock", "wren:am", "pingam", "ping am",
+    "openam", "forgerock", "wren:am", "pingam", "ping am",  # whole-word only, see WHOLE_WORD_TERMS
     "python3-saml",
     "hashicorp vault",
     "consul",
@@ -244,6 +244,7 @@ NETWORK_VULN_TYPES = [
 # ── Hard exclusions ───────────────────────────────────────────────────────────
 # Skip these regardless of product/vuln match.
 EXCLUDE_KEYWORDS = [
+    "openamp",  # embedded multicore framework; also stops "openam" matching it
     "windows kernel",
     "linux kernel",
     "kernel privilege",
@@ -370,9 +371,14 @@ def best_cvss(metrics):
     return best_s, best_v
 
 
+# Substring terms that also occur inside ordinary words ("shippingAmount", "shopping amount").
+WHOLE_WORD_TERMS = {"pingam", "ping am"}
+
+
 def find_all(text, lst):
     t = text.lower()
-    return [item for item in lst if item in t]
+    return [item for item in lst if item in t and (
+        item not in WHOLE_WORD_TERMS or re.search(r"\b" + re.escape(item) + r"\b", t))]
 
 
 def find_one(text, lst):
